@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">IT Move</string>
+    <string name="title_activity_main">IT Move</string>
+    <string name="package_name">com.itmove.app</string>
+    <string name="custom_url_scheme">com.itmove.app</string>
+    <string name="itmove_widget_description">Dashboard wellness IT MOVE dengan progres gerak, hidrasi, streak, dan pengingat</string>
+</resources>

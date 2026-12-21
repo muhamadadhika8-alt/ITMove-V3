@@ -1,0 +1,17 @@
+{
+  "appId": "com.itmove.app",
+  "appName": "IT Move",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_itmove",
+      "iconColor": "#006a43"
+    }
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root" android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:minHeight="520dp" android:orientation="vertical" android:padding="14dp"
+    android:background="@drawable/widget_background">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" android:padding="2dp">
+        <TextView android:layout_width="42dp" android:layout_height="42dp" android:gravity="center" android:text="🌱" android:textSize="30sp" />
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:paddingStart="7dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="IT MOVE" android:textColor="#F2FFF8" android:textSize="20sp" android:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="W E L L N E S S   H A R I   I N I" android:textColor="#BDEBD5" android:textSize="9sp" />
+        </LinearLayout>
+        <TextView android:id="@+id/widget_update" android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/widget_chip" android:paddingHorizontal="10dp" android:paddingVertical="8dp" android:text="⟳  Update 14.05" android:textColor="#D8F9E8" android:textSize="10sp" />
+    </LinearLayout>
+
+    <LinearLayout android:id="@+id/widget_hero" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:background="@drawable/widget_card" android:gravity="center_vertical" android:orientation="horizontal" android:padding="13dp">
+        <TextView android:layout_width="72dp" android:layout_height="72dp" android:layout_marginEnd="10dp" android:background="@drawable/widget_icon_circle" android:gravity="center" android:text="🏃" android:textSize="34sp" />
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+            <TextView android:id="@+id/widget_exercise" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Waktunya squat" android:textColor="#BDF4D8" android:textSize="17sp" android:textStyle="bold" />
+            <Chronometer android:id="@+id/widget_countdown" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:format="Gerak dalam %s" android:textColor="#FFFFFF" android:textSize="23sp" android:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:text="Terus jaga aktivitas hari ini ♡" android:textColor="#B8E4D2" android:textSize="11sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:background="@drawable/widget_card" android:gravity="center_vertical" android:orientation="horizontal" android:padding="12dp">
+        <TextView android:layout_width="42dp" android:layout_height="42dp" android:background="@drawable/widget_icon_circle" android:gravity="center" android:text="💧" android:textSize="23sp" />
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="10dp" android:layout_weight="1" android:orientation="vertical">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="MOVEMENT PROGRESS" android:textColor="#BDEBD5" android:textSize="10sp" android:textStyle="bold" />
+            <TextView android:id="@+id/widget_move_value" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0 / 2 latihan selesai" android:textColor="#FFFFFF" android:textSize="15sp" android:textStyle="bold" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="66dp" android:layout_height="wrap_content" android:orientation="vertical">
+            <ProgressBar android:id="@+id/widget_move_progress" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="7dp" android:max="100" android:progress="0" android:progressDrawable="@drawable/widget_progress" />
+            <TextView android:id="@+id/widget_move_percent" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="end" android:text="0%" android:textColor="#C8F0DE" android:textSize="10sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:background="@drawable/widget_card" android:gravity="center_vertical" android:orientation="horizontal" android:padding="12dp">
+        <TextView android:layout_width="42dp" android:layout_height="42dp" android:background="@drawable/widget_water_circle" android:gravity="center" android:text="💧" android:textSize="23sp" />
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="10dp" android:layout_weight="1" android:orientation="vertical">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="HYDRATION TRACKER" android:textColor="#BDEBD5" android:textSize="10sp" android:textStyle="bold" />
+            <TextView android:id="@+id/widget_water_value" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0 / 2000 ml" android:textColor="#FFFFFF" android:textSize="15sp" android:textStyle="bold" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="66dp" android:layout_height="wrap_content" android:orientation="vertical">
+            <ProgressBar android:id="@+id/widget_water_progress" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="7dp" android:max="100" android:progress="0" android:progressDrawable="@drawable/widget_progress" />
+            <TextView android:id="@+id/widget_water_percent" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="end" android:text="0%" android:textColor="#C8F0DE" android:textSize="10sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:background="@drawable/widget_streak" android:gravity="center_vertical" android:orientation="horizontal" android:padding="12dp">
+        <TextView android:layout_width="46dp" android:layout_height="46dp" android:background="@drawable/widget_flame_circle" android:gravity="center" android:text="🔥" android:textSize="27sp" />
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="10dp" android:layout_weight="1" android:orientation="vertical">
+            <TextView android:id="@+id/widget_streak" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0 hari streak" android:textColor="#064C37" android:textSize="16sp" android:textStyle="bold" />
+            <TextView android:id="@+id/widget_streak_subtitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Ayo mulai streak-mu!" android:textColor="#176C50" android:textSize="11sp" />
+        </LinearLayout>
+        <TextView android:id="@+id/widget_add_water" android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/widget_water_button" android:gravity="center" android:minWidth="86dp" android:paddingHorizontal="13dp" android:paddingVertical="12dp" android:text="+250 ml" android:textColor="#07543C" android:textSize="15sp" android:textStyle="bold" />
+    </LinearLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:orientation="horizontal">
+        <TextView android:id="@+id/widget_rest" android:layout_width="0dp" android:layout_height="62dp" android:layout_marginEnd="5dp" android:layout_weight="1" android:background="@drawable/widget_card" android:gravity="center" android:text="▦\nIstirahat" android:textColor="#E9FFF4" android:textSize="13sp" android:textStyle="bold" />
+        <TextView android:id="@+id/widget_breathe" android:layout_width="0dp" android:layout_height="62dp" android:layout_marginHorizontal="4dp" android:layout_weight="1" android:background="@drawable/widget_card" android:gravity="center" android:text="♧\nNapas" android:textColor="#E9FFF4" android:textSize="13sp" android:textStyle="bold" />
+        <TextView android:id="@+id/widget_open" android:layout_width="0dp" android:layout_height="62dp" android:layout_marginStart="5dp" android:layout_weight="1" android:background="@drawable/widget_card" android:gravity="center" android:text="▣\nBuka" android:textColor="#E9FFF4" android:textSize="13sp" android:textStyle="bold" />
+    </LinearLayout>
+</LinearLayout>

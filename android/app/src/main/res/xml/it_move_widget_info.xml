@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:minWidth="300dp" android:minHeight="500dp"
+    android:minResizeWidth="250dp" android:minResizeHeight="360dp"
+    android:updatePeriodMillis="0" android:initialLayout="@layout/widget_it_move"
+    android:resizeMode="horizontal|vertical" android:widgetCategory="home_screen"
+    android:description="@string/itmove_widget_description" />

@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#006a43" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="IT Move" />
+  <meta name="description" content="IT Move membantu mahasiswa mengingat jeda gerak dan mencatat aktivitas fisik singkat." />
+  <title>IT Move — Smart Movement Reminder</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="stitch-theme.css" />
+  <link rel="stylesheet" href="minimalist-modern.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar" id="topbar">
+      <a class="brand" href="#home" aria-label="IT Move beranda" data-nav="home">
+        <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5 27 9.8v12.4L16 28.5 5 22.2V9.8L16 3.5Z"/><path d="M9.5 17.2h4l2.1-6 3.2 10 2-4h2"/></svg></span>
+        <span><strong>IT Move</strong><small id="topbar-subtitle">SMART MOVEMENT REMINDER</small></span>
+      </a>
+      <span class="topbar-status" id="topbar-status">v3.6 · MULTI PLATFORM</span>
+      <button class="avatar-button" id="header-profile" aria-label="Buka profil">U</button>
+    </header>
+
+    <main id="app-main" tabindex="-1">
+      <!-- ONBOARDING -->
+      <section class="screen onboarding-screen active" id="screen-onboarding" aria-labelledby="welcome-title">
+        <div class="welcome-art" aria-hidden="true">
+          <div class="art-sun"></div>
+          <div class="art-desk"></div>
+          <div class="art-laptop"><span></span></div>
+          <div class="art-person"><i class="head"></i><i class="body"></i><i class="arm arm-one"></i><i class="arm arm-two"></i><i class="leg leg-one"></i><i class="leg leg-two"></i></div>
+          <div class="art-spark spark-one">✦</div><div class="art-spark spark-two">✦</div>
+          <div class="art-tag">Jeda kecil, dampak besar</div>
+        </div>
+        <div class="eyebrow"><span class="eyebrow-dot"></span> KEBIASAAN SEHAT DIMULAI DI SINI</div>
+        <h1 id="welcome-title">Jangan Terlalu<br /><span>Lama Duduk!</span></h1>
+        <p class="lead">Tetap produktif, tetap aktif. Biarkan IT Move mengingatkanmu untuk bergerak di sela kesibukan kuliah.</p>
+        <form id="onboarding-form" class="form-card">
+          <label class="field-label" for="welcome-name">Nama panggilan</label>
+          <input id="welcome-name" name="name" maxlength="32" placeholder="Contoh: Adhika" autocomplete="given-name" required />
+          <div class="field-row-label"><span class="field-label">Ingatkan setiap</span><span class="field-hint">Bisa diubah kapan saja</span></div>
+          <div class="choice-grid interval-choices interval-choices-extended" role="radiogroup" aria-label="Interval pengingat">
+            <label class="choice"><input type="radio" name="interval" value="15" /><span>15<small>menit</small></span></label>
+            <label class="choice"><input type="radio" name="interval" value="30" /><span>30<small>menit</small></span></label>
+            <label class="choice"><input type="radio" name="interval" value="45" /><span>45<small>menit</small></span></label>
+            <label class="choice selected"><input type="radio" name="interval" value="60" checked /><span>60<small>menit</small></span></label>
+            <label class="choice"><input type="radio" name="interval" value="90" /><span>90<small>menit</small></span></label>
+            <label class="choice"><input type="radio" name="interval" value="120" /><span>120<small>menit</small></span></label>
+          </div>
+          <label class="field-label" for="welcome-exercise">Gerakan pilihan</label>
+          <select id="welcome-exercise" name="exercise">
+            <option value="squat">Squat · 10 repetisi</option>
+            <option value="jumping-jack">Jumping Jack · 15 repetisi</option>
+            <option value="sit-to-stand-squat">Sit-to-Stand Squat · 10 repetisi</option>
+            <option value="neck-rolls">Neck Rolls · 8 repetisi</option>
+            <option value="chin-tucks">Chin Tucks · 10 repetisi</option>
+            <option value="shoulder-shrugs-rolls">Shoulder Shrugs & Rolls · 10 repetisi</option>
+            <option value="wrist-flexor-extensor-stretch">Wrist Flexor & Extensor Stretch · 8 repetisi</option>
+            <option value="fist-finger-spread">Fist & Finger Spread · 12 repetisi</option>
+            <option value="seated-thoracic-windmills">Seated Thoracic Windmills / Twist · 8 repetisi</option>
+            <option value="chest-upper-back-stretch">Chest & Upper Back Stretch · 8 repetisi</option>
+            <option value="half-kneeling-hip-flexor-stretch">Half-Kneeling Hip Flexor Stretch · 8 repetisi</option>
+          </select>
+          <button class="btn btn-primary btn-full" type="submit">Mulai Sekarang <span aria-hidden="true">→</span></button>
+          <p class="fine-print">Dengan melanjutkan, pengaturan disimpan di perangkat ini. Kamera tidak akan digunakan tanpa izin.</p>
+        </form>
+      </section>
+
+      <!-- HOME -->
+      <section class="screen" id="screen-home" aria-labelledby="home-title">
+        <div class="greeting-row">
+          <div><div class="eyebrow">RUANG GERAK HARI INI</div><h1 id="home-title">Halo, <span id="home-name">Pengguna</span>! <span class="wave">✦</span></h1><p class="muted">Siap bergerak hari ini?</p></div>
+          <div class="date-chip" id="today-chip">HARI INI</div>
+        </div>
+        <section class="countdown-card" aria-label="Hitung mundur pengingat berikutnya">
+          <div class="countdown-top"><span class="live-dot"></span><span>JEDA BERIKUTNYA</span><span class="countdown-setting" id="home-interval">SETIAP 60 MENIT</span></div>
+          <div class="countdown-number" id="countdown">60:00</div>
+          <p>Waktu menuju aktivitas berikutnya</p>
+          <div class="countdown-track"><span id="countdown-progress"></span></div>
+          <div class="countdown-bottom"><span><i class="tiny-clock"></i> Pengingat aktif</span><button class="text-button light" id="reset-countdown">Atur ulang</button></div>
+        </section>
+        <section class="section-block">
+          <div class="section-heading"><div><span class="eyebrow">KONSISTENSI</span><h2>Progres harian</h2></div><span class="goal-label" id="goal-label">Target 5 aktivitas</span></div>
+          <div class="progress-card">
+            <div class="progress-copy"><strong><span id="daily-count">0</span> <small>/ 5 aktivitas</small></strong><span id="daily-percent">0%</span></div>
+            <div class="progress-bar"><span id="daily-progress"></span></div>
+            <p id="daily-message">Mulai dari satu gerakan kecil hari ini.</p>
+          </div>
+        </section>
+        <section class="section-block analytics-mini" aria-label="Ringkasan aktivitas tujuh hari">
+          <div class="section-heading"><div><span class="eyebrow">KEBIASAANMU</span><h2>Aktivitas 7 hari</h2></div><span class="goal-label" id="weekly-streak-label">Mulai konsisten</span></div>
+          <div class="analytics-mini-grid">
+            <div><strong id="weekly-sessions">0</strong><small>sesi selesai</small></div>
+            <div><strong id="weekly-minutes">0</strong><small>menit bergerak</small></div>
+            <div><strong id="weekly-active-days">0/7</strong><small>hari aktif</small></div>
+          </div>
+        </section>
+        <section class="section-block smart-plan-card" aria-labelledby="smart-plan-title">
+          <div class="section-heading"><div><span class="eyebrow">AI MOVEMENT INTELLIGENCE</span><h2 id="smart-plan-title">Rencana gerak personal</h2></div><span class="smart-plan-badge">SMART</span></div>
+          <div class="smart-plan-content"><div class="smart-plan-symbol" aria-hidden="true">✦</div><div class="smart-plan-copy"><strong id="smart-plan-name">Squat</strong><p id="smart-plan-detail">10 kali · dipilih dari riwayat aktivitasmu</p></div></div>
+          <button class="btn btn-primary btn-small" id="start-smart-plan" type="button">Mulai rekomendasi <span>→</span></button>
+          <small class="smart-plan-note">Rekomendasi lokal berdasarkan gerakan yang paling lama belum kamu lakukan. Bukan diagnosis medis.</small>
+        </section>
+        <section class="section-block">
+          <div class="section-heading"><div><span class="eyebrow">REKOMENDASI</span><h2>Gerakan berikutnya</h2></div><button class="text-button" data-nav="activities">Lihat semua</button></div>
+          <article class="exercise-feature">
+            <div class="exercise-illustration squat-art" aria-hidden="true"><span class="figure-head"></span><span class="figure-torso"></span><span class="figure-arm"></span><span class="figure-leg-a"></span><span class="figure-leg-b"></span><span class="art-ground"></span></div>
+            <div class="exercise-feature-copy"><span class="tag tag-green">MUDAH · 2-3 MENIT</span><h3 id="recommended-name">Squat</h3><p id="recommended-target">10 kali pengulangan</p><button class="btn btn-primary btn-small" id="start-recommended">Mulai Bergerak <span>→</span></button></div>
+          </article>
+        </section>
+        <div class="privacy-note"><span class="privacy-icon">⌁</span><span><strong>Privasi tetap terjaga</strong><small>Prototipe ini menyimpan ringkasan aktivitas hanya di perangkatmu.</small></span></div>
+      </section>
+
+      <!-- REMINDER -->
+      <section class="screen centered-screen" id="screen-reminder" aria-labelledby="reminder-title">
+        <div class="reminder-orbit"><div class="reminder-person" aria-hidden="true"><span class="rp-head"></span><span class="rp-body"></span><span class="rp-arm"></span><span class="rp-leg-one"></span><span class="rp-leg-two"></span></div><span class="orbit-dot dot-a"></span><span class="orbit-dot dot-b"></span><span class="orbit-dot dot-c"></span></div>
+        <span class="tag tag-orange">WAKTU JEDA</span>
+        <h1 id="reminder-title">Waktunya<br /><span>Bergerak!</span></h1>
+        <p class="center-copy">Kamu sudah cukup lama duduk. Yuk, luangkan waktu sejenak untuk tubuhmu.</p>
+        <div class="reminder-plan"><div class="mini-exercise-icon">↗</div><div><strong id="reminder-exercise">Squat</strong><small id="reminder-target">10 kali · sekitar 2–3 menit</small></div><span class="plan-arrow">→</span></div>
+        <button class="btn btn-primary btn-full" id="reminder-start">Mulai Sekarang <span>→</span></button>
+        <button class="btn btn-quiet btn-full" id="reminder-snooze">Ingatkan 10 Menit Lagi</button>
+      </section>
+
+      <!-- ACTIVITIES -->
+      <section class="screen" id="screen-activities" aria-labelledby="activities-title">
+        <div class="page-heading"><span class="eyebrow">PILIH JEDA AKTIFMU</span><h1 id="activities-title">Aktivitas</h1><p class="muted">Gerakan sederhana untuk menyegarkan pikiran di sela belajar.</p></div>
+        <div class="exercise-search-wrap">
+          <label class="field-label" for="exercise-search">Cari gerakan</label>
+          <input id="exercise-search" type="search" placeholder="Cari nama atau instruksi gerakan..." autocomplete="off" />
+          <p class="search-result-count" id="exercise-search-count" aria-live="polite"></p>
+        </div>
+        <div class="exercise-list" id="exercise-list" aria-label="Daftar pilihan aktivitas"></div>
+        <section class="routine-builder-card" aria-labelledby="routine-builder-title">
+          <div class="custom-builder-heading"><span class="custom-builder-icon">▤</span><div><span class="eyebrow">PAKET AKTIVITAS</span><h2 id="routine-builder-title">Susun paket gerakan</h2><p>Pilih beberapa gerakan untuk menjadi satu rangkaian persiapan aktivitas. Atur target setiap gerakan sesuai kebutuhanmu.</p></div></div>
+          <label class="field-label" for="routine-pack-name">Nama paket</label>
+          <input id="routine-pack-name" maxlength="40" value="Persiapan Aktivitas" placeholder="Contoh: Pemanasan sebelum belajar" />
+          <div id="routine-exercise-picker" class="routine-exercise-picker" aria-label="Pilih gerakan untuk paket"></div>
+          <div class="routine-pack-actions"><button class="btn btn-outline btn-full" type="button" id="routine-save">Simpan paket</button><button class="btn btn-primary btn-full" type="button" id="routine-start">Mulai paket</button></div>
+          <p class="settings-help" id="routine-pack-status" aria-live="polite">Belum ada paket tersimpan. Pilih minimal satu gerakan.</p>
+        </section>
+        <section class="custom-builder-card" aria-labelledby="custom-builder-title">
+          <div class="custom-builder-heading"><span class="custom-builder-icon">＋</span><div><span class="eyebrow">PERSONALISASI</span><h2 id="custom-builder-title">Buat gerakan sendiri</h2><p>Tambahkan gerakan, tentukan target repetisi, dan unggah contoh gambar/video bila ada.</p></div></div>
+          <form id="custom-exercise-form">
+            <label class="field-label" for="custom-exercise-name">Nama gerakan</label>
+            <input id="custom-exercise-name" maxlength="48" placeholder="Contoh: Peregangan punggung" required />
+            <label class="field-label" for="custom-exercise-target">Target repetisi</label>
+            <input id="custom-exercise-target" type="number" min="1" max="100" value="8" required />
+            <label class="field-label" for="custom-exercise-steps">Langkah gerakan (satu langkah per baris)</label>
+            <textarea id="custom-exercise-steps" rows="3" maxlength="1200" placeholder="1. Mulai dengan posisi tegak&#10;2. Lakukan gerakan perlahan"></textarea>
+            <div class="custom-capture-actions">
+              <button class="btn btn-outline btn-full" type="button" id="custom-capture-start">◎ Peragakan gerakan di depan kamera</button>
+              <p class="settings-help" id="custom-capture-status">Sistem akan merekam titik pose dari kamera, menyusun langkah panduan, dan membuat ilustrasi stickman. Video tidak disimpan.</p>
+            </div>
+            <label class="field-label" for="custom-exercise-demo">Atau unggah contoh gambar/video (opsional)</label>
+            <input id="custom-exercise-demo" type="file" accept="image/*,video/*" />
+            <p class="settings-help">Unggahan hanya sebagai referensi visual. Peragaan langsung akan menyimpan kerangka pose dan membuat ilustrasi stickman lokal; gerakan custom tetap dihitung manual sampai aturan AI khusus tervalidasi.</p>
+            <button class="btn btn-primary btn-full" type="submit">＋ Tambahkan Gerakan</button>
+          </form>
+          <div class="custom-exercise-list" id="custom-exercise-list" aria-live="polite"></div>
+        </section>
+        <div class="safety-card"><span class="safety-symbol">♥</span><div><strong>Dengarkan tubuhmu</strong><p>Lakukan sesuai kemampuan. Berhenti jika merasa tidak nyaman atau nyeri.</p></div></div>
+      </section>
+
+      <!-- INSTRUCTIONS -->
+      <section class="screen" id="screen-instructions" aria-labelledby="instructions-title">
+        <button class="back-button" id="back-to-activities">← <span>Kembali ke aktivitas</span></button>
+        <div class="instruction-hero">
+          <div class="instruction-art" id="instruction-art" role="img" aria-label="Contoh gerakan stickman"></div>
+        </div>
+        <p class="routine-progress" id="routine-progress" hidden></p><span class="eyebrow">PANDUAN GERAKAN</span><h1 id="instructions-title">Panduan Gerakan Squat</h1><p class="muted" id="instructions-subtitle">Target 10 kali · sekitar 2–3 menit</p>
+        <div class="rep-target-editor">
+          <label for="personal-rep-target">Target repetisi pribadi</label>
+          <div><input id="personal-rep-target" type="number" min="1" max="100" step="1" value="10" /><span>repetisi</span><button type="button" class="btn btn-outline btn-small" id="save-personal-target">Simpan target</button></div>
+          <small>Target ini berlaku untuk gerakan yang dipilih dan disimpan di perangkat.</small>
+        </div>
+        <div class="steps-card" id="instruction-steps"></div>
+        <div class="custom-demo-preview" id="custom-demo-preview" hidden></div>
+        <div class="safety-inline"><span>!</span><p>Lakukan sesuai kemampuan. Berhenti jika merasa tidak nyaman.</p></div>
+        <p class="camera-mode-note" id="instructions-mode-note">Kamera akan mencoba menghitung repetisi otomatis jika gerakan didukung.</p>
+        <button class="btn btn-primary btn-full" id="activate-camera">Aktifkan Kamera & Mulai <span>→</span></button>
+      </section>
+
+      <!-- CAMERA / REPETITION SESSION -->
+      <section class="screen" id="screen-camera" aria-labelledby="camera-title">
+        <div class="camera-header">
+          <div class="camera-heading-copy"><span class="eyebrow">IT MOVE VISION</span><h1 id="camera-title">Deteksi Gerakan</h1></div>
+          <div class="camera-header-actions">
+            <span class="ai-badge" id="ai-badge"><i></i> MENYIAPKAN KAMERA</span>
+            <button class="btn btn-outline btn-small camera-switch" id="camera-switch" type="button" aria-label="Ganti kamera" title="Ganti kamera depan atau belakang">Kamera belakang</button>
+            <button class="fullscreen-toggle" id="fullscreen-toggle" type="button" aria-label="Aktifkan layar penuh" aria-pressed="false" title="Aktifkan layar penuh">
+              <svg class="fullscreen-enter-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3"/></svg>
+              <svg class="fullscreen-exit-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3M3 16h3a2 2 0 0 1 2 2v3m13-5h-3a2 2 0 0 0-2 2v3"/></svg>
+              <span id="fullscreen-label">Layar penuh</span>
+            </button>
+          </div>
+        </div>
+        <div class="camera-preview" id="camera-preview">
+          <video id="camera-video" autoplay muted playsinline aria-label="Pratinjau kamera"></video>
+          <canvas id="pose-canvas" aria-hidden="true"></canvas>
+          <div class="camera-placeholder" id="camera-placeholder">KAMERA MENUNGGU IZIN</div>
+          <div class="camera-corner c-tl"></div><div class="camera-corner c-tr"></div><div class="camera-corner c-bl"></div><div class="camera-corner c-br"></div>
+          <div class="camera-label label-top"><span class="scan-dot"></span> LIVE CAMERA</div>
+          <div class="camera-label label-bottom">POSE TRACKING <strong>ON-DEVICE</strong></div>
+        </div>
+        <div class="camera-status-card"><span class="camera-status-dot"></span><div><strong id="camera-status">Meminta izin kamera…</strong><small id="camera-hint">Pastikan pencahayaan cukup dan seluruh tubuh terlihat.</small></div></div>
+        <div class="calibration-panel" id="calibration-panel"><div><strong>Kalibrasi posisi tubuh</strong><small id="calibration-status">Berdiri dalam posisi nyaman, menghadap kamera, lalu simpan posisi netral.</small></div><button class="btn btn-outline btn-small" id="calibrate-movement" type="button">Kalibrasi</button></div>
+        <div class="custom-capture-panel" id="custom-capture-panel" hidden>
+          <strong>Rekam contoh gerakan</strong>
+          <p id="capture-instruction">Posisikan seluruh tubuh di dalam bingkai, lalu mulai peragaan.</p>
+          <div class="demo-control-row">
+            <button class="btn btn-primary btn-small" type="button" id="capture-record-start">Mulai peragaan</button>
+            <button class="btn btn-outline btn-small" type="button" id="capture-record-stop" disabled>Hentikan</button>
+            <button class="btn btn-outline btn-small" type="button" id="capture-save" disabled>Simpan & buat stickman</button>
+            <button class="btn btn-quiet btn-small" type="button" id="capture-cancel">Batal</button>
+          </div>
+          <small id="capture-frame-count">0 pose tertangkap</small>
+        </div>
+        <div class="session-bottom-dock" id="session-bottom-dock" aria-label="Kontrol dan progres sesi latihan">
+          <div class="detection-exercise" id="detection-exercise"><div><span class="eyebrow">GERAKAN</span><strong id="camera-exercise">Squat</strong></div><div class="rep-counter"><strong id="rep-count">00</strong><span id="rep-target">/ 10</span></div></div>
+          <div class="rep-progress" id="rep-progress-wrap"><div class="progress-bar"><span id="rep-progress"></span></div><div class="rep-meta"><span>Repetisi selesai</span><strong id="rep-percent">0%</strong></div></div>
+          <div class="feedback-box" id="feedback-box"><span class="feedback-check">✓</span><div><strong>Siap bergerak</strong><small id="feedback-text">Kamera akan mencoba mendeteksi posisi tubuh.</small></div></div>
+          <div class="demo-controls"><span class="demo-control-label" id="demo-control-label">KAMERA OTOMATIS · HITUNG MANUAL JIKA PERLU</span><div class="demo-control-row"><button class="btn btn-outline btn-small" id="retry-camera" type="button">Coba Kamera Lagi</button><button class="btn btn-primary btn-small" id="simulate-valid" type="button">+ Tambah repetisi manual</button></div></div>
+          <div class="camera-actions"><button class="btn btn-quiet" id="pause-session" type="button">Jeda</button><button class="btn btn-danger-ghost" id="end-session" type="button">Akhiri</button></div>
+        </div>
+        <p class="demo-disclaimer">Setiap kamera menggunakan AI Holistik untuk melacak tubuh, wajah/arah kepala, dan titik jari kedua tangan. Hitung otomatis repetisi hanya diaktifkan pada gerakan yang memiliki aturan hitung; gerakan custom dan peregangan tetap manual. Pemrosesan berlangsung di perangkat, tanpa merekam atau mengirim video.</p>
+      </section>
+
+      <!-- COMPLETION -->
+      <section class="screen centered-screen completion-screen" id="screen-completion" aria-labelledby="completion-title">
+        <div class="success-mark" id="completion-mark"><span>✓</span><i class="confetti confetti-a"></i><i class="confetti confetti-b"></i><i class="confetti confetti-c"></i></div>
+        <span class="tag tag-green" id="completion-status">TARGET TERCAPAI</span>
+        <h1 id="completion-title">Hebat! Aktivitas<br /><span>Selesai!</span></h1>
+        <p class="center-copy" id="completion-copy">Kamu berhasil menyelesaikan gerakan hari ini.</p>
+        <div class="result-card"><div><small>GERAKAN</small><strong id="result-exercise">Squat</strong></div><div><small>REPETISI</small><strong id="result-reps">10 / 10</strong></div><div><small>DURASI</small><strong id="result-duration">02:15</strong></div></div>
+        <p class="encouragement" id="completion-encouragement">Satu langkah kecil untuk kebiasaan yang lebih sehat!</p>
+        <button class="btn btn-primary btn-full" id="completion-done">Selesai <span>→</span></button>
+        <button class="btn btn-quiet btn-full" id="completion-history">Lihat Riwayat</button>
+      </section>
+
+      <!-- HISTORY -->
+      <section class="screen" id="screen-history" aria-labelledby="history-title">
+        <div class="page-heading"><span class="eyebrow">PERJALANANMU</span><h1 id="history-title">Riwayat Aktivitas</h1><p class="muted">Setiap jeda adalah progres. Lihat konsistensimu di sini.</p></div>
+        <div class="filter-tabs" role="tablist" aria-label="Periode riwayat"><button class="filter-tab active" data-filter="daily" role="tab" aria-selected="true">Hari ini</button><button class="filter-tab" data-filter="weekly" role="tab" aria-selected="false">Minggu ini</button><button class="filter-tab" data-filter="monthly" role="tab" aria-selected="false">Bulan ini</button></div>
+        <div class="stats-grid"><article class="stat-card"><span class="stat-icon">✓</span><strong id="stat-activities">0</strong><small>Aktivitas selesai</small></article><article class="stat-card"><span class="stat-icon">↗</span><strong id="stat-reps">0</strong><small>Total repetisi</small></article><article class="stat-card"><span class="stat-icon">◷</span><strong id="stat-minutes">0</strong><small>Menit aktif</small></article></div>
+        <section class="section-block chart-section"><div class="section-heading"><div><span class="eyebrow">RINGKASAN</span><h2>Aktivitas per hari</h2></div></div><div class="chart-card"><div class="chart-bars" id="history-chart" aria-label="Grafik aktivitas per hari"></div><div class="chart-legend"><span><i></i> Aktivitas selesai</span><small>Jumlah sesi</small></div></div></section>
+        <section class="section-block"><div class="section-heading"><div><span class="eyebrow">CATATAN TERBARU</span><h2>Daftar aktivitas</h2></div></div><div class="history-list" id="history-list"></div></section>
+      </section>
+
+      <!-- WELLNESS -->
+      <section class="screen" id="screen-wellness" aria-labelledby="wellness-title">
+        <div class="page-heading"><span class="eyebrow">KESEHATAN HARIAN</span><h1 id="wellness-title">Daily Wellness</h1><p class="muted">Jaga keseimbangan di sela aktivitas belajar dan bekerja.</p></div>
+        <div id="wellness-app" class="wellness-app">
+          <div class="wellness-summary" id="wellness-summary"></div>
+          <div class="wellness-grid">
+            <article class="wellness-card"><span class="wellness-icon">💧</span><h2>Hidrasi</h2><p>Catat air minum dan pantau target harian.</p><div class="wellness-metric" id="water-metric">0 / 2000 ml</div><div class="wellness-progress"><span id="water-progress"></span></div><label for="water-goal">Target harian (ml)</label><input id="water-goal" type="number" min="250" max="6000" step="250" value="2000"/><label for="water-interval">Pengingat minum setiap</label><select id="water-interval"><option value="30">30 menit</option><option value="60" selected>60 menit</option><option value="90">90 menit</option><option value="120">120 menit</option></select><button class="wellness-secondary" type="button" id="water-toggle">Aktifkan pengingat minum</button><div class="wellness-actions"><button type="button" data-water="150">+150 ml</button><button type="button" data-water="250">+250 ml</button><button type="button" data-water="500">+500 ml</button></div><button class="wellness-secondary" type="button" id="water-reset" disabled>Reset catatan hari ini</button><div id="water-log" class="wellness-log"></div></article>
+            <article class="wellness-card"><span class="wellness-icon">👁️</span><h2>Istirahat Mata</h2><p>Aturan 20-20-20: setiap 20 menit, lihat objek jauh selama 20 detik.</p><label for="eye-interval">Ingatkan setiap</label><select id="eye-interval"><option value="20">20 menit</option><option value="30">30 menit</option><option value="45">45 menit</option><option value="60">60 menit</option></select><div class="wellness-metric" id="eye-status">Pengingat belum dimulai</div><button class="wellness-primary" type="button" id="eye-toggle">Mulai pengingat mata</button><button class="wellness-secondary" type="button" id="eye-done">Saya sudah istirahat</button></article>
+            <article class="wellness-card"><span class="wellness-icon">🌬️</span><h2>Napas & Relaksasi</h2><p>Latihan napas terpandu untuk jeda singkat.</p><div class="breath-orb" id="breath-orb"><span id="breath-phase">Siap?</span></div><label for="breath-duration">Durasi latihan</label><select id="breath-duration"><option value="1">1 menit</option><option value="2" selected>2 menit</option><option value="3">3 menit</option><option value="5">5 menit</option></select><div class="wellness-metric" id="breath-timer">02:00</div><button class="wellness-primary" type="button" id="breath-start">Mulai latihan napas</button><button class="wellness-secondary" type="button" id="breath-stop">Akhiri latihan</button></article>
+            <article class="wellness-card"><span class="wellness-icon">🌙</span><h2>Rutinitas Tidur</h2><p>Atur waktu tidur dan bangun, lalu catat waktu aktual secara manual.</p><label for="sleep-bed">Target tidur</label><input id="sleep-bed" type="time" value="22:00"/><label for="sleep-wake">Target bangun</label><input id="sleep-wake" type="time" value="06:00"/><div class="wellness-actions"><button type="button" id="sleep-save">Simpan rutinitas</button><button type="button" id="sleep-log">Catat tidur semalam</button></div><div class="wellness-metric" id="sleep-status">Rutinitas belum disimpan</div></article>
+          </div>
+          <section class="wellness-card wellness-insights" aria-labelledby="wellness-insights-title"><div class="insights-heading"><div><span class="eyebrow">MVP 5 · WELLNESS INTELLIGENCE</span><h2 id="wellness-insights-title">Laporan 7 Hari</h2><p>Tren aktivitas, hidrasi, dan konsistensi kebiasaanmu.</p></div><span class="insights-range">7 hari terakhir</span></div><div id="wellness-weekly-report"></div><div id="wellness-achievements" class="wellness-achievements"></div></section>
+          <section class="wellness-card wellness-history"><h2>Aktivitas wellness hari ini</h2><div id="wellness-history"></div></section>
+          <p class="wellness-disclaimer">Pengingat wellness berjalan saat aplikasi terbuka. Notifikasi latar belakang bergantung pada dukungan browser/perangkat dan akan disempurnakan pada integrasi Android. Catatan tersimpan lokal di perangkat ini.</p>
+        </div>
+      </section>
+      <!-- PROFILE -->
+      <section class="screen" id="screen-profile" aria-labelledby="profile-title">
+        <div class="page-heading"><span class="eyebrow">PENGATURAN PRIBADI</span><h1 id="profile-title">Profil</h1><p class="muted">Atur pengalaman IT Move sesuai rutinitasmu.</p></div>
+        <div class="profile-card"><div class="profile-avatar" id="profile-avatar">U</div><div><strong id="profile-name">Pengguna</strong><small>Pengguna IT Move</small></div><span class="profile-edit-tag">LOKAL</span></div>
+        <form id="settings-form" class="settings-card">
+          <div class="settings-section-title">Preferensi aktivitas</div>
+          <label class="field-label" for="settings-name">Nama panggilan</label><input id="settings-name" maxlength="32" required />
+          <label class="field-label" for="settings-interval">Interval pengingat</label><select id="settings-interval"><option value="15">15 menit</option><option value="30">30 menit</option><option value="45">45 menit</option><option value="60">60 menit</option><option value="90">90 menit</option><option value="120">120 menit</option></select>
+          <label class="field-label" for="settings-snooze">Durasi tunda pengingat (snooze)</label>
+          <select id="settings-snooze"><option value="5">5 menit</option><option value="10">10 menit</option><option value="15">15 menit</option><option value="20">20 menit</option></select>
+          <div class="settings-divider"></div>
+          <div class="settings-section-title">Tampilan aplikasi</div>
+          <label class="field-label" for="settings-theme">Tema</label>
+          <select id="settings-theme"><option value="system">Ikuti perangkat</option><option value="light">Terang</option><option value="dark">Gelap</option></select>
+          <label class="field-label" for="settings-exercise">Gerakan rekomendasi</label><select id="settings-exercise">
+            <option value="squat">Squat</option><option value="jumping-jack">Jumping Jack</option><option value="sit-to-stand-squat">Sit-to-Stand Squat</option>
+            <option value="neck-rolls">Neck Rolls</option><option value="chin-tucks">Chin Tucks</option><option value="shoulder-shrugs-rolls">Shoulder Shrugs & Rolls</option>
+            <option value="wrist-flexor-extensor-stretch">Wrist Flexor & Extensor Stretch</option><option value="fist-finger-spread">Fist & Finger Spread</option>
+            <option value="seated-thoracic-windmills">Seated Thoracic Windmills / Twist</option><option value="chest-upper-back-stretch">Chest & Upper Back Stretch</option>
+            <option value="half-kneeling-hip-flexor-stretch">Half-Kneeling Hip Flexor Stretch</option>
+          </select>
+          <label class="field-label" for="settings-goal">Target aktivitas per hari</label><select id="settings-goal"><option value="1">1 aktivitas</option><option value="2">2 aktivitas</option><option value="3">3 aktivitas</option><option value="4">4 aktivitas</option><option value="5">5 aktivitas</option><option value="6">6 aktivitas</option><option value="7">7 aktivitas</option><option value="8">8 aktivitas</option><option value="9">9 aktivitas</option><option value="10">10 aktivitas</option><option value="11">11 aktivitas</option><option value="12">12 aktivitas</option><option value="13">13 aktivitas</option><option value="14">14 aktivitas</option><option value="15">15 aktivitas</option><option value="16">16 aktivitas</option><option value="17">17 aktivitas</option><option value="18">18 aktivitas</option><option value="19">19 aktivitas</option><option value="20">20 aktivitas</option></select>
+          <div class="settings-divider"></div>
+          <label class="setting-line accessibility-setting"><span><strong>Mode aksesibilitas</strong><small>Perbesar teks, pertegas fokus keyboard, dan kurangi animasi.</small></span><input id="settings-accessibility" type="checkbox" /></label>
+          <button class="btn btn-outline btn-small" type="button" id="calendar-export">Ekspor jadwal ke kalender (.ics)</button>
+          <div class="settings-help">Jadwal diekspor ke file yang dapat dibuka dengan Google Calendar atau aplikasi kalender perangkat.</div>
+          <div class="settings-section-title">Waktu tenang</div>
+          <p class="settings-help">Pengingat yang jatuh pada rentang ini akan dijadwalkan setelah waktu tenang berakhir.</p>
+          <div class="time-row"><label>Mulai<input type="time" id="quiet-start" value="22:00" /></label><label>Selesai<input type="time" id="quiet-end" value="07:00" /></label></div>
+          <div class="settings-divider"></div>
+          <div class="settings-section-title">Notifikasi</div>
+          <div class="setting-line"><div><strong>Notifikasi perangkat</strong><small id="notification-status">Belum diaktifkan</small></div><button class="btn btn-outline btn-small" type="button" id="enable-notifications">Aktifkan</button></div>
+          <button class="demo-reminder-button" type="button" id="demo-reminder-now">Uji pengingat sekarang <span>→</span></button>
+          <div class="settings-divider"></div>
+          <div class="settings-section-title">Nada dering pengingat</div>
+          <label class="field-label" for="reminder-sound">Pilih nada</label>
+          <select id="reminder-sound"><option value="silent">Tanpa suara</option><option value="chime">Gentle Chime</option><option value="bell">Soft Bell</option><option value="digital">Digital Pulse</option><option value="custom">Nada dering milikku</option></select>
+          <div class="sound-upload-row"><label class="field-label" for="custom-sound-file">Upload nada dering sendiri (audio maks. 8 MB)</label><input id="custom-sound-file" type="file" accept="audio/*" /><small id="custom-sound-status">Belum ada nada dering yang diunggah.</small></div>
+          <div class="sound-actions"><button class="btn btn-outline btn-small" type="button" id="preview-sound">▶ Coba nada</button><button class="btn btn-danger-ghost btn-small" type="button" id="stop-preview-sound" disabled>■ Stop nada</button><button class="btn btn-quiet btn-small" type="button" id="remove-custom-sound">Hapus nada custom</button></div>
+          <div class="settings-divider"></div>
+          <div class="settings-section-title">Privasi & data</div>
+          <div class="privacy-detail"><span class="privacy-icon">⌁</span><p>Kamera hanya dipakai saat sesi latihan. Deteksi pose berlangsung di perangkat; video tidak direkam atau dikirim sebagai video. Ringkasan riwayat aktivitas disimpan secara lokal dan dapat dihapus kapan saja.</p></div>
+          <button class="btn btn-primary btn-full" type="submit">Simpan Pengaturan</button>
+        </form>
+        <div class="danger-zone"><button class="danger-link" id="delete-history">Hapus seluruh riwayat aktivitas</button><button class="danger-link" id="reset-app">Atur ulang aplikasi</button></div>
+        <p class="version-note">IT Move MVP · Prototipe akademik · v3.7.0</p>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" id="bottom-nav" aria-label="Navigasi utama" hidden>
+      <button class="nav-item active" type="button" data-nav="home" aria-label="Beranda" aria-current="page">
+        <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span><small>Beranda</small>
+      </button>
+      <button class="nav-item" type="button" data-nav="activities" aria-label="Aktivitas">
+        <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 4 14 14M4 6l4-4M2 8l6-6M16 20l6-6M14 22l8-8M7 13l4-4m2 2-4 4"/></svg></span><small>Aktivitas</small>
+      </button>
+      <button class="nav-item" type="button" data-nav="wellness" aria-label="Wellness">
+        <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5c-3.5 4.2-6.5 7.2-6.5 11a6.5 6.5 0 0 0 13 0c0-3.8-3-6.8-6.5-11Z"/><path d="M8.5 15.5c.3 1.7 1.5 2.7 3.2 3"/></svg></span><small>Wellness</small>
+      </button>
+      <button class="nav-item" type="button" data-nav="history" aria-label="Riwayat">
+        <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5m4-1v5l3 2"/></svg></span><small>Riwayat</small>
+      </button>
+    </nav>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="reminder-popup-backdrop" id="reminder-popup" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="popup-title">
+      <section class="reminder-popup-card">
+        <div class="popup-symbol">↗</div><span class="eyebrow">IT MOVE REMINDER</span>
+        <h2 id="popup-title">Waktunya istirahat sejenak!</h2>
+        <p class="popup-copy">Sudah waktunya bergerak. Ambil jeda singkat dari layar.</p>
+        <div class="popup-exercise"><strong id="popup-exercise">Squat</strong><small id="popup-target">10 repetisi · saatnya jeda aktif</small></div>
+        <button class="btn btn-primary btn-full" type="button" id="popup-start">Mulai gerakan</button>
+        <div class="popup-actions"><button class="btn btn-quiet" type="button" id="popup-snooze">Tunda 10 menit</button><button class="text-button" type="button" id="popup-dismiss">Nanti</button></div>
+      </section>
+    </div>
+  </div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

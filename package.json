@@ -1,0 +1,33 @@
+{
+  "name": "it-move-multiplatform",
+  "version": "3.7.0",
+  "private": true,
+  "type": "module",
+  "description": "IT Move — Wellness Intelligence, Smart Widget, dan Pose Capture Countdown.",
+  "main": "server.js",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "start": "npm run build && node server.js",
+    "check": "node --check server.js && node --check app.js && node --check wellness.js && node --check native-bridge.js && node --check public/sw.js && node --check scripts/prepare-android.mjs && node --check scripts/build-apk.mjs",
+    "android:add": "npm run build && cap add android && node scripts/prepare-android.mjs",
+    "android:sync": "npm run build && cap sync android && node scripts/prepare-android.mjs",
+    "android:open": "cap open android",
+    "android:run": "npm run android:sync && cap run android",
+    "android:apk": "npm run android:sync && node scripts/build-apk.mjs"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.6.0",
+    "@capacitor/core": "^8.6.0",
+    "@capacitor/local-notifications": "^8.3.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.6.0",
+    "vite": "^8.3.6"
+  },
+  "license": "UNLICENSED"
+}
